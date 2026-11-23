@@ -32,17 +32,7 @@ public class User {
 
     @OneToMany(mappedBy = "user", cascade = {CascadeType.PERSIST, CascadeType.REMOVE}, orphanRemoval = true)
     @Builder.Default
-    private List<Address> addresses = new ArrayList<>();
-
-    public void addAddress(Address address) {
-        addresses.add(address);
-        address.setUser(this);
-    }
-
-    public void removeAddress(Address address) {
-        addresses.remove(address);
-        address.setUser(null);
-    }
+    private List<Address> addresses = new ArrayList<Address>();
 
     @OneToOne(mappedBy = "user", cascade = CascadeType.REMOVE)
     private Profile profile;
@@ -53,7 +43,7 @@ public class User {
         joinColumns = @JoinColumn(name = "user_id"),
         inverseJoinColumns = @JoinColumn(name = "product_id")
     )
-    private Set<Product> favoriteProducts = new HashSet<>();
+    private Set<Product> favoriteProducts = new HashSet<Product>();
 
     public void addFavoriteProduct(Product product) {
         favoriteProducts.add(product);

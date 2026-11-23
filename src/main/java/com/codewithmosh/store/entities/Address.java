@@ -23,11 +23,8 @@ public class Address {
     @Column(name = "city")
     private String city;
 
-    @Column(name = "zip")
+    @Column(name = "zipcode")
     private String zip;
-
-    @Column(name = "state")
-    private String state;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
