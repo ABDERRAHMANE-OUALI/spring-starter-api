@@ -1,12 +1,17 @@
 package com.codewithmosh.store.mappers;
 
+import com.codewithmosh.store.dtos.RegisterUserRequest;
+import com.codewithmosh.store.dtos.UpdateUserRequest;
 import com.codewithmosh.store.dtos.UserDto;
 import com.codewithmosh.store.entities.User;
 import org.mapstruct.Mapper;
+import org.mapstruct.MappingTarget;
 import org.springframework.stereotype.Component;
 
 @Mapper(componentModel = "spring")
 @Component
 public interface UserMapper {
     UserDto toDto(User user);
+    User toEntity(RegisterUserRequest request);
+    void updateEntity(UpdateUserRequest dto, @MappingTarget User user);
 }
